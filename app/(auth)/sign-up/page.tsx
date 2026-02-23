@@ -1,4 +1,5 @@
 'use client'
+import CountryField from '@/components/forms/CountryField';
 import InputField from '@/components/forms/InputField';
 import SelectField from '@/components/forms/SelectField';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,7 @@ const SignUp = () => {
         register,
         handleSubmit,
         control,
+
         formState: {
             errors,
             isSubmitting
@@ -74,7 +76,14 @@ const SignUp = () => {
                     error={errors.password}
                     validation={{ required: "Password is required", minLength: 8 }}
                 />
-                {/* Country */}
+
+                <CountryField
+                    name='country'
+                    label='Select Country'
+                    control={control}
+                    error={errors.country}
+                    required
+                />
                 <SelectField
                     name='investmentGoals'
                     label='Investment Goals'
