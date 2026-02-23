@@ -41,15 +41,16 @@ const CountrySelectDropdown = ({ value, onChange }: { value: string, onChange: (
                     aria-expanded={open}
                 >
                     {
-                        value ? (
-                            <span className='flex items-center gap-2'>
-                                <span><ReactCountryFlag countryCode={value.toUpperCase()} />                                </span>
-                                <span>{countryName}</span>
-                            </span>
-                        ) :
-                            (<span>
-                                Select your country...
-                            </span>)
+                        value
+                            ?
+                            (
+                                <span className='flex items-center gap-2'>
+                                    <span><ReactCountryFlag countryCode={value.toUpperCase()} />                                </span>
+                                    <span>{countryName}</span>
+                                </span>
+                            )
+                            :
+                            (<span>Select your country...</span>)
                     }
                 </Button>
             </PopoverTrigger>
