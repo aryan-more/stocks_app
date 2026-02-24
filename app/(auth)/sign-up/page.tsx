@@ -1,5 +1,6 @@
 'use client'
 import CountryField from '@/components/forms/CountryField';
+import FooterLink from '@/components/forms/FooterLink';
 import InputField from '@/components/forms/InputField';
 import SelectField from '@/components/forms/SelectField';
 import { Button } from '@/components/ui/button';
@@ -116,6 +117,11 @@ const SignUp = () => {
                 <Button type='submit' disabled={isSubmitting} className='yellow-btn w-full mt-5'>
                     {isSubmitting ? 'Creating Account' : 'Start Your Investing Journey'}
                 </Button>
+                <FooterLink
+                    href='/sign-in'
+                    text='Already have an account'
+                    linkText='Sign In'
+                />
             </form>
         </>
     )
