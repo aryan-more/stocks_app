@@ -6,6 +6,7 @@ import SelectField from '@/components/forms/SelectField';
 import { Button } from '@/components/ui/button';
 import { INVESTMENT_GOALS, PREFERRED_INDUSTRIES, RISK_TOLERANCE_OPTIONS } from '@/lib/constanats';
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { toast } from 'sonner';
 
 
 const SignUp = () => {
@@ -32,19 +33,55 @@ const SignUp = () => {
             },
             mode: 'onBlur',
         });
-    const onSubmit = async (data: SignUpFormData) => {
+
+    const onSubmit = async (data: SignUpFormData): Promise<Boolean> => {
+
+
         try {
+
+            // const res = await fetch(
+            //     `${process.env.API_URL}/auth/sign-up`,
+            //     {
+            //         method: 'POST',
+            //         headers: { "Content-Type": "application/json" },
+            //         body: JSON.stringify(data)
+            //     }
+            // )
+
+            // console.log(await res.json())
+            toast.error("Failed to register account", { position: 'top-center' })
+
+
+            await new Promise(resolve => setTimeout(resolve, 2000));
             console.log(data)
+
+            return true;
         } catch (error) {
             console.error(error)
+            toast.error("Failed to register account", { position: 'top-center' })
+            throw error
         }
     }
+
+    const submit = async (data: SignUpFormData) => {
+        return toast.promise(
+            async () => onSubmit(data),
+            {
+                loading: "Creating Your Account",
+                position: 'top-center',
+
+                error: (e) => toast.error(e, { position: 'top-center' }),
+            }
+        )
+    }
+
+
     return (
         <>
             <h1 className='form-title'>
                 Sign Up & Personalize
             </h1>
-            <form onSubmit={handleSubmit(onSubmit)} className='space-y-5'>
+            <form onSubmit={handleSubmit(submit)} className='space-y-5'>
                 <InputField
                     name="fullName"
                     label="Full Name"
